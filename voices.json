@@ -1,0 +1,27 @@
+[
+  {
+    "id": "de_DE-thorsten-high",
+    "label": "Thorsten High",
+    "gender": "male"
+  },
+  {
+    "id": "de_DE-mls-medium",
+    "label": "MLS Medium",
+    "gender": "female"
+  },
+  {
+    "id": "de_DE-eva_k-x_low",
+    "label": "Eva K X Low",
+    "gender": "female"
+  },
+  {
+    "id": "de_DE-pavoque-low",
+    "label": "Pavoque Low",
+    "gender": "male"
+  },
+  {
+    "id": "de_DE-ramona-low",
+    "label": "Ramona Low",
+    "gender": "female"
+  }
+]

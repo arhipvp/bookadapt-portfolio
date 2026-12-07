@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Загрузка…</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="project-rail">
+        <div class="brand">
+          <p class="eyebrow">RU -> DE -> Audio</p>
+          <h1 id="app-name">Загрузка…</h1>
+          <p class="muted">Один активный чанк, три синхронные части экрана.</p>
+        </div>
+
+        <section class="rail-card">
+          <h2>Проекты</h2>
+          <form id="create-project-form" class="stack compact">
+            <input id="project-name" name="name" type="text" placeholder="Название книги или проекта" required>
+            <button type="submit">Создать проект</button>
+          </form>
+          <div id="projects-list" class="stack compact"></div>
+        </section>
+
+        <section class="rail-card">
+          <h2>Статус</h2>
+          <p id="status-banner" class="status-banner">Загрузка...</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar panel">
+          <div>
+            <p class="eyebrow">Wide-Screen Workspace</p>
+            <h2 id="project-title">Откройте проект</h2>
+          </div>
+          <div class="topbar-actions">
+            <div id="project-meta" class="meta"></div>
+            <button id="open-ingest-button" class="ghost" type="button">+ Добавить чанки</button>
+          </div>
+        </header>
+
+        <section id="empty-state" class="panel empty-state">
+          <p class="eyebrow">Start</p>
+          <h2>Создайте или выберите проект</h2>
+          <p class="muted">После выбора проекта основной экран переключится в трехколоночный режим.</p>
+        </section>
+
+        <section id="tri-layout" class="tri-layout hidden">
+          <section class="column panel">
+            <div class="column-head">
+              <div>
+                <p class="eyebrow">1. Входные данные</p>
+                <h2>Русский текст</h2>
+              </div>
+            </div>
+            <div id="source-column" class="chunk-stream"></div>
+            <button id="bottom-add-button" class="add-chunk-button" type="button">+ Добавить чанки в конец</button>
+          </section>
+
+          <section class="column panel">
+            <div class="column-head">
+              <div>
+                <p class="eyebrow">2. Перевод</p>
+                <h2>Немецкий текст</h2>
+              </div>
+            </div>
+            <div id="translation-column" class="chunk-stream"></div>
+          </section>
+
+          <section class="column panel audio-column">
+            <div class="column-head">
+              <div>
+                <p class="eyebrow">3. Аудио вывод</p>
+                <h2>MP3 активного чанка</h2>
+              </div>
+            </div>
+            <div id="audio-column" class="audio-content"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <div id="ingest-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="true"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Новая часть книги</p>
+            <h2>Добавить чанки</h2>
+          </div>
+          <button class="ghost icon-button" type="button" data-close-modal="true">×</button>
+        </div>
+        <form id="chunk-form" class="stack">
+          <input id="session-title" type="text" placeholder="Например: Глава 3" required>
+          <div class="row">
+            <select id="level-select"></select>
+            <input id="chunk-limit" type="number" min="50" step="100" value="1800">
+          </div>
+          <textarea id="source-text" rows="10" placeholder="Вставьте русский текст главы или фрагмента"></textarea>
+          <div class="row">
+            <button type="button" id="preview-button">Предпросмотр</button>
+            <button type="submit">Создать чанки</button>
+          </div>
+        </form>
+        <div>
+          <p class="eyebrow">Preview</p>
+          <div id="preview-list" class="stack"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pending-characters-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-pending="true"></div>
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Новые персонажи</p>
+            <h2>Подтвердите найденные роли</h2>
+          </div>
+        </div>
+        <div id="pending-characters-list" class="stack"></div>
+        <div class="actions">
+          <button id="confirm-pending-button" type="button">Подтвердить выбранных</button>
+          <button id="cancel-pending-button" class="ghost" type="button">Закрыть</button>
+        </div>
+      </div>
+    </div>
+
+    <template id="preview-item-template">
+      <article class="preview-item">
+        <div class="preview-head">
+          <strong class="chunk-index"></strong>
+          <span class="chunk-meta"></span>
+        </div>
+        <textarea class="preview-text" rows="5"></textarea>
+      </article>
+    </template>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

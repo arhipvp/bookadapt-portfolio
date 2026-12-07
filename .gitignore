@@ -1,0 +1,15 @@
+node_modules/
+.env
+output/
+coverage/
+models/
+.piper-compat-drive/
+dialog.md
+.venv/
+
+# Local projects, media and generated logs
+/data/
+/backups/
+*.mp3
+*.wav
+*.log
